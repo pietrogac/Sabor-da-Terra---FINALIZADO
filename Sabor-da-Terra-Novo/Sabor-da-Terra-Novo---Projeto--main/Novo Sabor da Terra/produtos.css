@@ -1,0 +1,641 @@
+/* ============================
+   ESTILOS GERAIS DO CORPO
+   ============================ */
+body {
+    background-color: #fdfaf5; /* Bege bem clarinho para contrastar com o rodapé */
+    margin: 0;
+    padding: 0;
+}
+
+main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+h1 {
+    text-align: center;
+    font-family: sans-serif;
+    font-size: 28px;
+    margin-bottom: 60px;
+    color: #333;
+}
+
+h1 strong {
+    font-weight: bold;
+    color: #0f3a11; /* Verde do seu header */
+}
+
+/* ============================
+   CABEÇALHO (SEU CSS)
+   ============================ */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #0f3a11;
+    padding: 10px 40px;
+    color: #fff9c4;
+    font-family: sans-serif;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.logo-area img {
+    width: 100px;
+    height: auto;
+}
+.logo-area p {
+    margin: 0;
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff9c4;
+}
+nav ul {
+    display: flex;
+    gap: 70px;
+    list-style: none;
+    font-size: 18px;
+    margin: 0;
+    padding: 0;
+}
+nav a {
+    color: #fff9c4;
+    text-decoration: none;
+    font-weight: bold;
+}
+nav a:hover {
+    text-decoration: underline;
+}
+.icones-usuario {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+.icones-usuario i {
+    font-size: 27px;
+    color: #fff9c4;
+    cursor: pointer;
+}
+
+/* ============================
+   ABA LATERAL DE FAVORITOS
+   ============================ */
+
+/* Aba Lateral Principal */
+.sidebar {
+    position: fixed;
+    top: 0;
+    right: -380px; /* Escondida */
+    width: 350px;
+    height: 100%;
+    background-color: #3b2314; /* Marrom da imagem */
+    box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+    padding: 20px;
+    box-sizing: border-box;
+    transition: right 0.4s ease;
+    z-index: 2000;
+    overflow-y: auto;
+}
+
+.sidebar.open {
+    right: 0 !important; /* Abre a aba */
+}
+
+/* Botão de Fechar (X) */
+.close-sidebar {
+    color: white;
+    font-size: 25px;
+    cursor: pointer;
+    position: absolute;
+    top: 15px;
+    left: 20px;
+}
+
+/* Logo de Coração no topo da aba */
+.sidebar-header {
+    text-align: center;
+    margin: 40px 0;
+}
+.sidebar-header i {
+    color: #fff;
+    font-size: 50px;
+}
+
+/* Lista de Itens Favoritos */
+#favoritesList {
+    list-style: none;
+    padding: 0;
+}
+
+.favorite-item {
+    background-color: white;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.favorite-item img {
+    width: 60px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.item-info {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.item-name {
+    font-size: 13px;
+    font-weight: bold;
+    color: #333;
+    max-width: 150px;
+}
+
+.item-price {
+    background-color: #2a1a0f;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.remove-btn {
+    color: #d32f2f;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* ============================
+   SEÇÕES DE CATEGORIA (INCREMENTO)
+   ============================ */
+.categoria {
+    display: flex;
+    flex-wrap: wrap;
+    margin-bottom: 70px;
+    align-items: flex-start;
+}
+
+.decorativo {
+    flex: 0 0 70px; /* Espaço para o ícone do número */
+}
+
+.decorativo img {
+    width: 50px;
+    height: auto;
+}
+
+.cabecalho-categoria {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #e0e0e0;
+    padding-bottom: 10px;
+}
+
+.cabecalho-categoria h2 {
+    font-family: sans-serif;
+    font-size: 24px;
+    margin: 0;
+    color: #0f3a11;
+}
+
+.cabecalho-categoria .descricao {
+    font-family: serif;
+    font-style: italic;
+    color: #666;
+    margin: 0 0 0 15px;
+    font-size: 18px;
+    flex-grow: 1;
+}
+
+.btn-seta {
+    font-size: 20px;
+    color: #333;
+    border: 1px solid #ccc;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.btn-seta:hover {
+    background: #0f3a11;
+    color: white;
+}
+
+/* ============================
+   GRADE DE PRODUTOS (INCREMENTO)
+   ============================ */
+
+/* --- INCREMENTO PARA O CARROSSEL --- */
+
+/* Container que esconde o que está fora da área visível */
+.carrossel-viewport {
+    width: 100%;
+    overflow: hidden; /* Essencial: esconde os produtos que "transbordam" */
+    position: relative;
+    padding: 20px 0;
+}
+
+/* A trilha que o JavaScript vai mover para a esquerda/direita */
+.carrossel-track {
+    display: flex; /* Alinha todos os produtos em uma única linha infinita */
+    gap: 20px;     /* Espaçamento entre os cards */
+    transition: transform 0.5s ease-in-out; /* Suaviza o movimento */
+    will-change: transform;
+}
+
+/* Ajuste nos cards para manterem o tamanho e não encolherem */
+.card-produto {
+    flex: 0 0 calc(25% - 15px); /* No PC, mostra exatamente 4 cards */
+    min-width: 250px;           /* Largura mínima para segurança */
+    box-sizing: border-box;
+}
+
+/* Ajustes para os botões de seta ficarem como na sua imagem */
+.controles {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-prev, .btn-next {
+    background: white;
+    border: 1px solid #ccc;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.btn-prev:hover, .btn-next:hover {
+    background: #0f3a11;
+    color: white;
+}
+
+/* Responsividade: Quantos produtos aparecem por vez */
+@media (max-width: 1024px) {
+    .card-produto { flex: 0 0 calc(50% - 10px); } /* 2 cards no Tablet */
+}
+
+@media (max-width: 650px) {
+    .card-produto { flex: 0 0 90%; } /* 1 card quase inteiro no Celular */
+}
+
+/* ============================
+   GRADE DE PRODUTOS (INCREMENTO)
+   ============================ */
+
+.card-produto {
+    position: relative;
+    background: white;
+    padding: 15px;
+    border-radius: 15px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: transform 0.3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-produto:hover {
+    transform: translateY(-5px);
+}
+
+.card-produto img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.card-produto h3 {
+    font-family: sans-serif;
+    font-size: 15px;
+    margin: 0 0 10px 0;
+    color: #333;
+    min-height: 36px;
+}
+
+.card-produto p {
+    font-family: sans-serif;
+    font-size: 13px;
+    color: #777;
+    margin: 2px 0;
+}
+
+/* Preços */
+.preco-promocional {
+    font-size: 20px !important;
+    font-weight: bold;
+    color: #000 !important;
+    margin-top: 10px !important;
+}
+
+.desconto {
+    background-color: #0f3a11;
+    color: #fff9c4;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 12px;
+    margin-left: 5px;
+    vertical-align: middle;
+}
+
+.preco-normal {
+    text-decoration: none;
+    font-size: 13px !important;
+}
+
+/* Botão de Carrinho flutuante no card */
+.btn-carrinho {
+    position: absolute;
+    bottom: 15px;
+    right: 15px;
+    background: white;
+    border: 1px solid #0f3a11;
+    color: #0f3a11;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s;
+}
+
+.btn-carrinho:hover {
+    background: #0f3a11;
+    color: #fff;
+}
+
+/* Badge de Novidade */
+.tag-novidade {
+    position: absolute;
+    top: 25px;
+    left: 15px;
+    background: #c62828;
+    color: white;
+    padding: 3px 10px;
+    font-size: 10px;
+    font-weight: bold;
+    border-radius: 3px;
+}
+
+/* ============================
+   ABA LATERAL DE FAVORITOS
+   ============================ */
+
+/* Aba Lateral de Favoritos - MAIS LARGA */
+#favoritesSidebar {
+    position: fixed;
+    top: 0;
+    right: -450px;
+    width: 450px;
+    height: 100vh;
+    background: white;
+    box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+    transition: right 0.3s ease;
+    z-index: 9999;
+    overflow-y: hidden; /* MUDE PARA hidden */
+    display: flex;
+    flex-direction: column;
+}
+#favoritesSidebar.open {
+    right: 0;
+}
+
+.header-favoritos {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background: #0f3a11;
+    color: white;
+    flex-shrink: 0; /* Não encolhe */
+    z-index: 10;
+}
+
+.header-favoritos h3 {
+    margin: 0;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+#closeSidebar {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+#closeSidebar:hover {
+    background: rgba(255,255,255,0.2);
+    transform: rotate(90deg);
+}
+
+/* Lista com scroll próprio */
+#favoritesList {
+    padding: 15px;
+    list-style: none;
+    overflow-y: auto; /* SCROLL AQUI */
+    flex: 1;
+}
+
+.favorite-item {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #eee;
+    transition: 0.3s;
+    position: relative;
+}
+
+.favorite-item:hover {
+    background: #f9f9f9;
+}
+
+.remove-btn {
+    color: #e74c3c;
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+    flex-shrink: 0;
+}
+
+.remove-btn:hover {
+    transform: scale(1.2);
+    color: #c0392b;
+}
+
+.item-img-container {
+    flex-shrink: 0;
+}
+
+.item-img-container img {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.item-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.item-name {
+    font-size: 14px;
+    color: #333;
+    font-weight: 500;
+    line-height: 1.3;
+    word-wrap: break-word;
+}
+
+.item-price {
+    font-size: 18px;
+    font-weight: bold;
+    color: #faf1e3;
+}
+
+@media (max-width: 768px) {
+    #favoritesSidebar {
+        width: 100%;
+        right: -100%;
+    }
+    
+    .item-name {
+        font-size: 13px;
+    }
+}
+
+
+
+/* Botão de Favorito */
+.btn-favorito {
+    position: absolute;
+    bottom: 15px;
+    right: 60px;
+    background: white;
+    border: 1px solid #c62828;
+    color: #c62828;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-favorito:hover {
+    background: #fff0f0;
+    transform: scale(1.1);
+}
+
+.btn-favorito.ativo {
+    background: #e74c3c;
+    color: white;
+    border-color: #e74c3c;
+}
+
+.btn-favorito.ativo i {
+    font-weight: 900;
+}
+
+/* ============================
+   RODAPÉ (SEU CSS)
+   ============================ */
+.rodape {
+    background: #faf1e3;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    color: #5c1e1e;
+    font-family: serif;
+    margin-top: 60px;
+}
+
+.rodape-contato strong {
+    font-size: 20px;
+}
+
+.rodape-contato p,
+.rodape-politicas ul,
+.rodape-direitos p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.rodape-politicas ul {
+    list-style: square;
+    padding-left: 20px;
+}
+
+.rodape-politicas ul li {
+    margin-bottom: 4px;
+}
+
+.rodape a {
+    color: #5c1e1e;
+    text-decoration: none;
+}
+
+.rodape a:hover {
+    text-decoration: underline;
+}
+
+.rodape-direitos {
+    font-size: 13px;
+    white-space: nowrap;
+    margin-top: 10px;
+}
+
+/* Responsividade Básica */
+@media (max-width: 1024px) {
+    .grade-de-produtos { grid-template-columns: repeat(2, 1fr); }
+    nav ul { gap: 30px; }
+}
+
+@media (max-width: 600px) {
+    .grade-de-produtos { grid-template-columns: 1fr; }
+    header { flex-direction: column; text-align: center; }
+    .icones-usuario { gap: 30px; margin-top: 15px; }
+}
